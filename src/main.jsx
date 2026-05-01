@@ -1,10 +1,10 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import SincroCareLanding from "../SincroCareLanding.jsx";
-import "./styles.css";
+import HomePage from "./app/page.jsx";
+import "./app/globals.css";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <SincroCareLanding />
+    <HomePage />
   </React.StrictMode>,
 );

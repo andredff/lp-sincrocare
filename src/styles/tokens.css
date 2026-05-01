@@ -1,0 +1,154 @@
+.sincro-landing {
+  --paper: #F2F0ED;
+  --screen: #F7F5F2;
+  --surface: #FFFFFF;
+  --ink: #2B2B2B;
+  --ink-soft: #3F3F3D;
+  --muted: #6E6B65;
+  --muted-strong: #54524D;
+  --muted-light: #9A968F;
+  --line: #E6E1D9;
+  --line-strong: #D8D1C5;
+  --sage: #8DA399;
+  --sage-dark: #5C7268;
+  --sage-wash: #E4ECE7;
+  --sage-line: #C8D6CE;
+  --clay: #D4956A;
+  --clay-wash: #F6E6D8;
+  --clay-line: #EBD5C4;
+  --peach: #EBD5C4;
+  --blue: #8DA399;
+  --blue-dark: #5C7268;
+  --blue-wash: #E4ECE7;
+  --blue-line: #C8D6CE;
+  --gold: #D4956A;
+  --gold-wash: #F6E6D8;
+  --gold-line: #EBD5C4;
+  --shadow-soft: 0 22px 70px rgba(41, 47, 44, 0.08);
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.sincro-landing * {
+  box-sizing: border-box;
+}
+
+.sincro-display {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: 0;
+}
+
+.sincro-aurora {
+  background:
+    linear-gradient(115deg, rgba(135,151,140,.18), transparent 34%),
+    linear-gradient(245deg, rgba(210,141,98,.14), transparent 42%),
+    radial-gradient(ellipse at 62% 40%, rgba(142,167,194,.16), transparent 54%);
+  filter: blur(28px);
+  transform: translate3d(0,0,0);
+  animation: sincroAurora 6s cubic-bezier(.45,0,.2,1) infinite alternate;
+}
+
+.sincro-shimmer {
+  background: linear-gradient(108deg, transparent 0%, rgba(255,255,255,.22) 44%, transparent 56%);
+  background-size: 230% 100%;
+  mix-blend-mode: screen;
+  animation: sincroShimmer 4s ease-in-out infinite;
+}
+
+.sincro-field:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .42;
+  background-image:
+    radial-gradient(circle at 8% 26%, rgba(135,151,140,.16) 0 1px, transparent 1px),
+    radial-gradient(circle at 76% 22%, rgba(210,141,98,.16) 0 1px, transparent 1px),
+    radial-gradient(circle at 88% 72%, rgba(142,167,194,.14) 0 1px, transparent 1px);
+  background-size: 160px 160px, 210px 210px, 190px 190px;
+  animation: sincroConstellation 11s linear infinite;
+}
+
+@keyframes sincroAurora {
+  0% { transform: translate3d(-14px, 8px, 0) scale(1); opacity: .55; }
+  100% { transform: translate3d(18px, -10px, 0) scale(1.04); opacity: .82; }
+}
+
+@keyframes sincroShimmer {
+  0%, 40% { background-position: 160% 0; opacity: .1; }
+  62% { opacity: .5; }
+  100% { background-position: -80% 0; opacity: .12; }
+}
+
+@keyframes sincroConstellation {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: 160px -160px, -210px 210px, 190px 190px; }
+}
+
+.sincro-brain { color: var(--ink); }
+.sincro-brain-pulse { animation: sincroBrainPulse linear infinite; }
+.sincro-brain-neuron {
+  transform-box: fill-box;
+  animation: sincroBrainNeuron 3.4s ease-in-out infinite;
+}
+.sincro-brain-core {
+  transform-box: fill-box;
+  animation: sincroBrainCore 2.6s ease-in-out infinite;
+}
+@keyframes sincroBrainPulse {
+  0%   { stroke-dashoffset: 0;   opacity: 0; }
+  12%  { opacity: 0.95; }
+  85%  { opacity: 0.7; }
+  100% { stroke-dashoffset: -63; opacity: 0; }
+}
+@keyframes sincroBrainNeuron {
+  0%, 100% { transform: scale(1);    opacity: 0.85; }
+  50%{ transform: scale(1.18); opacity: 1; }
+}
+@keyframes sincroBrainCore {
+  0%, 100% { transform: scale(1);    opacity: 0.95; }
+  50%{ transform: scale(1.14); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sincro-brain-pulse { opacity: 0.45 !important; stroke-dasharray: none !important; }
+  .sincro-landing *,
+  .sincro-landing *:before,
+  .sincro-landing *:after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .001ms !important;
+  }
+}
+    
+
+.sincro-sensory-signal {
+  animation: sincroSensorySignal 4.6s ease-in-out infinite;
+}
+
+.sincro-sensory-node {
+  transform-box: fill-box;
+  animation: sincroSensoryNode 3.8s ease-in-out infinite;
+}
+
+.sincro-sensory-core {
+  transform-box: fill-box;
+  animation: sincroSensoryCore 3s ease-in-out infinite;
+}
+
+@keyframes sincroSensorySignal {
+  0%, 100% { stroke-dashoffset: 0; opacity: .24; }
+  50% { stroke-dashoffset: -18; opacity: .62; }
+}
+
+@keyframes sincroSensoryNode {
+  0%, 100% { transform: scale(1); opacity: .68; }
+  50% { transform: scale(1.16); opacity: .94; }
+}
+
+@keyframes sincroSensoryCore {
+  0%, 100% { transform: scale(1); opacity: .78; }
+  50% { transform: scale(1.1); opacity: .96; }
+}
