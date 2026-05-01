@@ -1,9 +1,9 @@
 # Dependencies
 node_modules/
-package-lock.json
 
 # Build output
 dist/
+.vercel/
 
 # IDE
 .vscode/
@@ -20,11 +20,15 @@ Thumbs.db
 .env.local
 .env.*.local
 
-# Testing
+# Testing / QA artifacts
 .chrome-mobile-qa/
+/*.png
+qa-*.png
+mobile-*.png
+desktop-*.png
+problem-section-*.png
 
-# Screenshots and images (development)
-*.png
-
-# Project files
-index.html
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

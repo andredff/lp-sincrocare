@@ -1,0 +1,15 @@
+node_modules
+dist
+.vercel
+
+# QA / dev screenshots no root
+/*.png
+
+# Test/QA folders
+.chrome-mobile-qa
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode
+.idea
