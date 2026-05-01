@@ -60,11 +60,17 @@ export function Footer() {
               <h3 className="mb-4 text-[12px] font-semibold text-[var(--ink)]">{title}</h3>
               <ul className="space-y-3">
                 {links.map((link, index) => (
-                  <li key={link} className="flex items-center gap-2 text-[11px] text-[var(--muted)]">
+                  <li key={link.label} className="flex items-center gap-2 text-[11px] text-[var(--muted)]">
                     {title === "Contato" && index === 0 ? <Icon name="mail" className="h-3.5 w-3.5 text-[var(--sage)]" /> : null}
                     {title === "Contato" && index === 1 ? <Icon name="phone" className="h-3.5 w-3.5 text-[var(--sage)]" /> : null}
                     {title === "Contato" && index === 2 ? <Icon name="location" className="h-3.5 w-3.5 text-[var(--sage)]" /> : null}
-                    <a href="#inicio" className="transition hover:text-[var(--sage-dark)]">{link}</a>
+                    {link.disabled ? (
+                      <span className="cursor-default text-[var(--muted-light)]">
+                        {link.label} <span className="text-[10px] italic">({link.note})</span>
+                      </span>
+                    ) : (
+                      <a href={link.href} className="transition hover:text-[var(--sage-dark)]">{link.label}</a>
+                    )}
                   </li>
                 ))}
               </ul>

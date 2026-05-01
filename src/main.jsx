@@ -1,10 +1,10 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import HomePage from "./app/page.jsx";
+import { App } from "./app/App.jsx";
 import "./app/globals.css";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <HomePage />
+    <App />
   </React.StrictMode>,
 );

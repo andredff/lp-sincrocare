@@ -1,34 +1,49 @@
-export function Logo({ compact = false }) {
+import logoImage from "../../assets/sincrocare-logo.png";
+import { cn } from "../../lib/cn";
+
+const LOGO_SIZE = {
+  width: 2169,
+  height: 725,
+};
+
+const SYMBOL_CROP = {
+  x: 178,
+  y: 145,
+  width: 430,
+  height: 450,
+  scale: 0.18,
+};
+
+function symbolStyle() {
+  return {
+    width: SYMBOL_CROP.width * SYMBOL_CROP.scale,
+    height: SYMBOL_CROP.height * SYMBOL_CROP.scale,
+    backgroundImage: `url(${logoImage})`,
+    backgroundPosition: `${-SYMBOL_CROP.x * SYMBOL_CROP.scale}px ${-SYMBOL_CROP.y * SYMBOL_CROP.scale}px`,
+    backgroundSize: `${LOGO_SIZE.width * SYMBOL_CROP.scale}px ${LOGO_SIZE.height * SYMBOL_CROP.scale}px`,
+  };
+}
+
+export function Logo({ compact = false, className }) {
+  if (compact) {
+    return (
+      <span
+        className={cn("block shrink-0 overflow-hidden bg-no-repeat mix-blend-multiply", className)}
+        style={symbolStyle()}
+        role="img"
+        aria-label="Símbolo da SincroCare"
+      />
+    );
+  }
+
   return (
-    <div className="flex items-center gap-3">
-      <div className="relative h-14 w-12 shrink-0">
-        <svg viewBox="0 0 58 64" className="h-full w-full" aria-hidden="true">
-          <path
-            d="M30.5 54c-12-5.2-19-13.5-19-23.3 0-7.2 4.7-13 11.1-13 4.1 0 7.3 2.1 9.3 5.1"
-            fill="none"
-            stroke="#d2a47f"
-            strokeWidth="6.5"
-            strokeLinecap="round"
-          />
-          <path
-            d="M31.1 54c11.8-5.2 18.5-13.7 18.5-23.2 0-7-4.5-12.8-10.8-12.8-4.5 0-8 2.6-9.8 6.3"
-            fill="none"
-            stroke="#7f9789"
-            strokeWidth="6.5"
-            strokeLinecap="round"
-          />
-          <path d="M26 10c0 3.1-2.2 5.3-5.2 5.3S16 13 16 10s2.2-5.2 4.9-5.2S26 7 26 10Z" fill="#d2a47f" />
-          <path d="M42 8.5c0 2.5-1.8 4.3-4.3 4.3s-4.2-1.8-4.2-4.3 1.8-4.2 4.2-4.2S42 6 42 8.5Z" fill="#7f9789" opacity=".55" />
-          <path d="M31 34c-4.4-6.3-9.6-8.1-13.5-5.1 4.3 1.2 7.3 4.9 8.8 10.6" fill="#eef2ef" />
-          <path d="M31 34c4.8-6.8 10-8.6 14-5.7-4.5 1.4-7.9 5.4-9.4 11.2" fill="#eef2ef" />
-        </svg>
-      </div>
-      {!compact && (
-        <div className="leading-none">
-          <div className="font-serif text-[31px] font-medium tracking-[0px] text-[var(--ink)]">SincroCare</div>
-          <div className="mt-1 text-[11px] font-medium tracking-[0.015em] text-[var(--muted)]">Juntos, a cada passo.</div>
-        </div>
-      )}
-    </div>
+    <img
+      src={logoImage}
+      alt="SincroCare. Juntos, a cada passo."
+      width={LOGO_SIZE.width}
+      height={LOGO_SIZE.height}
+      className={cn("h-auto w-[218px] shrink-0 mix-blend-multiply sm:w-[248px] md:w-[282px]", className)}
+      decoding="async"
+    />
   );
 }
